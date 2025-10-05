@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobNest - Your Nest Of Opportunities</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="navbar-container">
+            <div class="logo">
+                <img src="Job.png" alt="JobNest Logo">
+                <h1><span class="job">Job</span><span class="nest">Nest</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                     <li><a href="#Explore-Job">Explore Job</a></li>
+                    <li><a href="#top-companies">Top Companies</a></li>
+                    <li><a href="#Why-JobNest">Why JobNest</a></li>
+                     <li><a href="#about">About</a></li>
+                      <li><a href="#testimonals">Testimonals</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <!-- <div class="cta">
+                <button class="signup-btn">Sign Up</button>
+                <button class="login-btn">Login</button>
+            </div> -->
+
+            <!-- Navbar Buttons -->
+<div class="navbar-buttons">
+  <button class="btn-login" onclick="openModal('login')">Login</button>
+  <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+</div>
+
+<!-- Modal -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalTitle">Login</h2>
+    <form id="authForm">
+      <label for="email">Email:</label>
+      <input type="email" id="email" required placeholder="Enter your email">
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" required placeholder="Enter your password">
+
+      <button type="submit" id="submitBtn">Login</button>
+    </form>
+ </div>
+</div>
+
+
+
+        </div>
+    </header>
+
+    <!-- Home / Hero Section -->
+    <section class="home" id="home">
+        <div class="home-content">
+            <h2>Discover Your Dream Job Today</h2>
+            <p>JobNest helps you connect with top companies and opportunities effortlessly.</p>
+            <div class="buttons">
+                <button class="search-btn">Search Jobs</button>
+            </div>
+        </div>
+        <div class="home-image">
+            <img src="homeimg.png" alt="Job Search Illustration">
+        </div>
+    </section>
+
+
+    <!-- jobs section -->
+
+    <!-- Explore Jobs Section -->
+<section class="jobs-section" id="explore-jobs">
+  <div class="container">
+    <h2>Explore Exciting Jobs</h2>
+    <p>Find thousands of job opportunities that match your skills and interests.</p>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search for job title or keyword" />
+      <button class="search-btn">Search Jobs</button>
+    </div>
+
+    <!-- Job Cards -->
+    <div class="job-cards">
+
+      <!-- Job Card 1 -->
+      <div class="job-card">
+        <img src="Google.png" alt="Google Logo" class="company-logo">
+        <h3>Frontend Developer</h3>
+        <p>Company: Google</p>
+        <p>Location:Bangalore,India</p>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job Card 2 -->
+      <div class="job-card">
+        <img src="Microsoft.png" alt="Microsoft Logo" class="company-logo">
+        <h3>Data Analyst</h3>
+        <p>Company: Microsoft</p>
+        <p>Location: Hyderabad,India</p>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job Card 3 -->
+      <div class="job-card">
+        <img src="amazon1.png" alt="Amazon Logo" class="company-logo">
+        <h3>UI/UX Designer</h3>
+        <p>Company: Amazon</p>
+        <p>Location:Toronto,Canada</p>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job Card 4 -->
+      <div class="job-card">
+        <img src="meta1.png" alt="Meta Logo" class="company-logo">
+        <h3>Backend Developer</h3>
+        <p>Company: Meta</p>
+        <p>Location:Paris,France</p>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job Card 5 -->
+      <div class="job-card">
+        <img src="tesla1.png" alt="Tesla Logo" class="company-logo">
+        <h3>Embedded Systems Engineer</h3>
+        <p>Company: Tesla</p>
+        <p>Location:Tokyo,Japan</p>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job Card 6 -->
+      <div class="job-card">
+        <img src="Netflix.png" alt="Netflix Logo" class="company-logo">
+        <h3>Cloud Engineer</h3>
+        <p>Company: Netflix</p>
+        <p>Location:Mumbai,India</p>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job Card 7 -->
+<div class="job-card">
+  <img src="294677_ibm_icon.png" alt="IBM Logo" class="company-logo">
+  <h3>AI/ML Engineer</h3>
+  <p>Company: IBM</p>
+  <p>Location:Bangalore,India</p>
+  <a href="#" class="apply-btn">Apply Now</a>
+</div>
+
+<!-- Job Card 8 -->
+<div class="job-card">
+  <img src="294664_oracle_icon.png" alt="Oracle Logo" class="company-logo">
+  <h3>Database Administrator</h3>
+  <p>Company: Oracle</p>
+  <p>Location: Netherlands</p>
+  <a href="#" class="apply-btn">Apply Now</a>
+</div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- top companies section -->
+
+<!-- Top Companies Section -->
+<section class="top-companies-section" id="top-companies">
+  <div class="container">
+    <div class="header">
+      <h2>Work with the Best Companies 🌟</h2>
+      <p>Discover amazing career opportunities with top global and Indian companies. Your dream job is just a click away!</p>
+    </div>
+
+    <div class="company-cards-wrapper">
+      <div class="company-card">
+        <img src="https://1000logos.net/wp-content/uploads/2021/05/Google-logo.png" alt="Google Logo">
+        <p>Google</p>
+      </div>
+
+      <div class="company-card">
+        <img src="https://1000logos.net/wp-content/uploads/2021/04/Microsoft-logo.png" alt="Microsoft Logo">
+        <p>Microsoft</p>
+      </div>
+
+      <div class="company-card">
+        <img src="amazon1.png" alt="Amazon Logo">
+        <p>Amazon</p>
+      </div>
+
+      <div class="company-card">
+        <img src="tcs11.jpg" alt="TCS Logo">
+        <p>TCS</p>
+      </div>
+
+      <div class="company-card">
+        <img src="c:\Users\latha\Downloads\wipro-new-logo-png_seeklogo-360291.png" alt="Wipro Logo">
+        <p>Wipro</p>
+      </div>
+
+      <div class="company-card">
+        <img src="c:\Users\latha\Downloads\infosys-limited-logo-png_seeklogo-289643.png" alt="Infosys Logo">
+        <p>Infosys</p>
+      </div>
+
+      <div class="company-card">
+        <img src="c:\Users\latha\Downloads\adobe-logo-png_seeklogo-3451.png" alt="Adobe Logo">
+        <p>Adobe</p>
+      </div>
+
+      <div class="company-card">
+        <img src="c:\Users\latha\Downloads\capgemini-logo-png_seeklogo-25893.png" alt="Capgemini Logo">
+        <p>Capgemini</p>
+      </div>
+
+      <div class="company-card">
+  <img src="https://1000logos.net/wp-content/uploads/2017/05/Netflix-Logo.png" alt="Netflix Logo">
+  <p>Netflix</p>
+</div>
+
+<div class="company-card">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM Logo">
+  <p>IBM</p>
+</div>
+
+<div class="company-card">
+  <img src="c:\Users\latha\Downloads\hcl-logo-png_seeklogo-65799.png" alt="HCL Logo">
+  <p>HCL</p>
+</div>
+
+<div class="company-card">
+  <img src="c:\Users\latha\Downloads\deloitte-logo-png_seeklogo-218990.png" alt="Deloitte Logo">
+  <p>Deloitte</p>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- why JobNest section -->
+
+<!-- Why JobNest Section -->
+<section class="why-jobnest" id="why-jobnest">
+  <div class="container">
+    <h2>Why Choose <span>JobNest?</span> 🐦</h2>
+    <p class="subtitle">Your nest of opportunities! Discover why thousands of professionals trust JobNest to build their careers.</p>
+
+    <div class="reasons-grid">
+      <!-- Reason 1 -->
+      <div class="reason-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Opportunities Icon">
+        <h3>Endless Opportunities</h3>
+        <p>Access jobs from top companies across India and worldwide, tailored to your skills and career goals.</p>
+      </div>
+
+      <!-- Reason 2 -->
+      <div class="reason-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" alt="Easy Apply Icon">
+        <h3>Easy & Quick Apply</h3>
+        <p>Apply for jobs with just one click, saving time and effort while boosting your chances of success.</p>
+      </div>
+
+      <!-- Reason 3 -->
+      <div class="reason-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Personalized Icon">
+        <h3>Personalized Matches</h3>
+        <p>Smart recommendations powered by AI to match you with jobs that fit your profile perfectly.</p>
+      </div>
+
+      <!-- Reason 4 -->
+      <div class="reason-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" alt="Secure Icon">
+        <h3>Secure & Trusted</h3>
+        <p>We partner with verified employers to ensure safe, transparent, and authentic opportunities for you.</p>
+      </div>
+    </div>
+
+    <!-- CTA Button -->
+    <div class="cta-container">
+      <a href="#explore-jobs" class="cta-btn">🚀 Explore Jobs Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- about section -->
+
+<!-- About Section -->
+<section class="about-jobnest" id="about">
+  <div class="about-container">
+    <!-- Left Content -->
+    <div class="about-text">
+      <h2>About <span>JobNest</span> 🐦</h2>
+      <p>
+        JobNest is your <strong>trusted career partner</strong>, connecting talented professionals with top employers across India and the world. 
+        Our platform makes job searching simple, fast, and effective — helping you land the role that truly matches your skills and aspirations.
+      </p>
+      <ul class="about-points">
+        <li>✅ Verified companies & genuine opportunities</li>
+        <li>✅ Smart job recommendations powered by AI</li>
+        <li>✅ Quick apply & easy application tracking</li>
+        <li>✅ Opportunities for freshers & experienced professionals</li>
+      </ul>
+      <a href="#explore-jobs" class="about-btn">🚀 Get Started with JobNest</a>
+    </div>
+
+    <!-- Right Image -->
+    <div class="about-image">
+      <img src="about.jpg" alt="About JobNest">
+    </div>
+  </div>
+</section>
+
+<!-- Testimonals -->
+
+<!-- Testimonials Section -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <h2>What Our Users Say</h2>
+    <p class="subtitle">Real feedback from JobNest users who found their dream jobs</p>
+
+    <div class="testimonials-wrapper">
+      <!-- Testimonial Card 1 -->
+      <div class="testimonial-card">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User 1">
+        <p>"JobNest helped me land my dream role in just two weeks! The job recommendations are amazing."</p>
+        <h4>Priya Sharma</h4>
+        <span>Software Engineer</span>
+      </div>
+
+      <!-- Testimonial Card 2 -->
+      <div class="testimonial-card">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User 2">
+        <p>"The platform is super user-friendly and the support team is fantastic. Highly recommend JobNest!"</p>
+        <h4>Rohan Verma</h4>
+        <span>UI/UX Designer</span>
+      </div>
+
+      <!-- Testimonial Card 3 -->
+      <div class="testimonial-card">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User 3">
+        <p>"I found multiple job opportunities that matched my profile perfectly. JobNest is a game-changer!"</p>
+        <h4>Anjali Mehta</h4>
+        <span>Marketing Executive</span>
+      </div>
+
+      <!-- Testimonial Card 4 -->
+      <div class="testimonial-card">
+        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="User 4">
+        <p>"Quick, reliable, and trustworthy. JobNest is now my go-to platform for career opportunities."</p>
+        <h4>Vikram Singh</h4>
+        <span>Data Analyst</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- contact section -->
+
+<section class="contact-section" id="contact">
+  <div class="container">
+    <h2>Contact <span>JobNest</span> 🐦</h2>
+    <p class="subtitle">Have questions or want to collaborate? Reach out to us anytime!</p>
+
+    <div class="contact-wrapper">
+      <!-- Left: Contact Form -->
+      <div class="contact-form">
+        <form>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Right: Info + Features + Socials -->
+      <div class="contact-info">
+        <h3>Connect with us</h3>
+        <div class="social-icons">
+          <a href="#" target="_blank"><img src="c:\Users\latha\Downloads\google (1).png" alt="Google"></a>
+          <a href="#" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"></a>
+          <a href="#" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub"></a>
+          <a href="#" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="contact-features">
+          <div class="feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="FastResponse Icon" class="feature-icon">
+            <h4>Fast Response</h4>
+            <p>We respond quickly to all queries.</p>
+          </div>
+          <div class="feature-card">
+             <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="24/7 Support" class="feature-icon">
+            <h4>24/7 Support</h4>
+            <p>Our team is available round the clock.</p>
+          </div>
+          <div class="feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2910/2910732.png" alt="24/7 Support" class="feature-icon">
+          
+            <h4>Trusted Platform</h4>
+            <p>Secure & reliable for job seekers.</p>
+          </div>
+        </div>
+
+        <div class="contact-details">
+            <p>
+                <img src="c:\Users\latha\Downloads\gmail.png" alt="Email Icon" class="contact-icon">support@jobnest.com
+            </p>
+            <p>
+                <img src="c:\Users\latha\Downloads\phone-call.png" alt="Call Icon" class="contact-icon">9876543210
+            </p>
+        </div>
+
+        <!-- Map -->
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.8809392589347!2d77.59456231538748!3d12.97159859085702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670b56e0b8f%3A0x5f25ffce5a1f9d3b!2sBangalore%2C%20India!5e0!3m2!1sen!2sus!4v1696342116253!5m2!1sen!2sus" 
+            width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
