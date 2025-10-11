@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JobNest - Your Nest Of Opportunities</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
 </head>
 <body>
     <!-- Navbar -->
@@ -17,45 +19,66 @@
             <nav>
                 <ul>
                     <li><a href="#home">Home</a></li>
-                     <li><a href="#Explore-Job">Explore Job</a></li>
+                    <li><a href="#explore-jobs">Explore Jobs</a></li>
                     <li><a href="#top-companies">Top Companies</a></li>
-                    <li><a href="#Why-JobNest">Why JobNest</a></li>
-                     <li><a href="#about">About</a></li>
-                      <li><a href="#testimonals">Testimonals</a></li>
+                    <li><a href="#why-jobnest">Why Jobnest</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <div class="nav-notification">
+  <i class="fas fa-bell"></i>
+  <span class="notif-count">3</span>
+  <div class="notif-dropdown">
+    <h4>Notifications</h4>
+    <ul>
+      <li>💼 New job at Google!</li>
+      <li>📩 Message from recruiter</li>
+      <li>⭐ You got a profile view</li>
+    </ul>
+    <button class="clear-btn">Clear All</button>
+  </div>
+</div>
                 </ul>
             </nav>
-            <!-- <div class="cta">
-                <button class="signup-btn">Sign Up</button>
-                <button class="login-btn">Login</button>
-            </div> -->
 
-            <!-- Navbar Buttons -->
-<div class="navbar-buttons">
-  <button class="btn-login" onclick="openModal('login')">Login</button>
-  <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+<!-- ====== Buttons to Open Login/Signup ====== -->
+<div class="auth-buttons">
+  <button id="openLogin">Login</button>
+  <button id="openSignup">Sign Up</button>
 </div>
 
-<!-- Modal -->
-<div id="authModal" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2 id="modalTitle">Login</h2>
-    <form id="authForm">
-      <label for="email">Email:</label>
-      <input type="email" id="email" required placeholder="Enter your email">
+<!-- ====== Popup Modal ====== -->
+<div class="auth-popup" id="authPopup">
+  <div class="auth-form-container">
+    <span class="close-btn" id="closeAuth">&times;</span>
 
-      <label for="password">Password:</label>
-      <input type="password" id="password" required placeholder="Enter your password">
+    <!-- Toggle Buttons -->
+    <div class="form-toggle">
+      <button id="loginToggle" class="active">Login</button>
+      <!-- <button id="signupToggle">Sign Up</button> -->
+    </div>
 
-      <button type="submit" id="submitBtn">Login</button>
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form">
+      <h2>Login</h2>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
     </form>
- </div>
+
+    <!-- Signup Form -->
+    <form id="signupForm" class="auth-form" style="display:none;">
+      <h2>Sign Up</h2>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <input type="password" placeholder="Confirm Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
 </div>
 
 
-
-        </div>
     </header>
 
     <!-- Home / Hero Section -->
@@ -66,7 +89,11 @@
             <div class="buttons">
                 <button class="search-btn">Search Jobs</button>
             </div>
+
+
+
         </div>
+        
         <div class="home-image">
             <img src="homeimg.png" alt="Job Search Illustration">
         </div>
@@ -81,11 +108,18 @@
     <h2>Explore Exciting Jobs</h2>
     <p>Find thousands of job opportunities that match your skills and interests.</p>
 
+
     <!-- Search Bar -->
-    <div class="search-bar">
+<div class="search-bar">
+  <input type="text" id="jobSearchInput" placeholder="Search for job title or keyword" />
+  <button class="search-btn">Search Jobs</button>
+</div>
+
+    <!-- Search Bar -->
+    <!-- <div class="search-bar">
       <input type="text" placeholder="Search for job title or keyword" />
       <button class="search-btn">Search Jobs</button>
-    </div>
+    </div> -->
 
     <!-- Job Cards -->
     <div class="job-cards">
@@ -96,6 +130,9 @@
         <h3>Frontend Developer</h3>
         <p>Company: Google</p>
         <p>Location:Bangalore,India</p>
+        <p>Job Type:Full-time</p>
+        <p>Salary: ₹15,00,000 / year </p>
+        <button class="favorite-btn">⭐</button>
         <a href="#" class="apply-btn">Apply Now</a>
       </div>
 
@@ -105,6 +142,9 @@
         <h3>Data Analyst</h3>
         <p>Company: Microsoft</p>
         <p>Location: Hyderabad,India</p>
+        <p>Job Type:Full-Time</p>
+        <p>Salary: ₹12,00,000 / year </p>
+        <button class="favorite-btn">⭐</button>
         <a href="#" class="apply-btn">Apply Now</a>
       </div>
 
@@ -114,6 +154,9 @@
         <h3>UI/UX Designer</h3>
         <p>Company: Amazon</p>
         <p>Location:Toronto,Canada</p>
+        <p>Job Type:Contract</p>
+        <p>Salary: $80,000 / year </p>
+        <button class="favorite-btn">⭐</button>
         <a href="#" class="apply-btn">Apply Now</a>
       </div>
 
@@ -123,6 +166,9 @@
         <h3>Backend Developer</h3>
         <p>Company: Meta</p>
         <p>Location:Paris,France</p>
+        <p>Job Type:Full-Time</p>
+        <p>Salary: €70,000 / year </p>
+        <button class="favorite-btn">⭐</button>
         <a href="#" class="apply-btn">Apply Now</a>
       </div>
 
@@ -132,6 +178,9 @@
         <h3>Embedded Systems Engineer</h3>
         <p>Company: Tesla</p>
         <p>Location:Tokyo,Japan</p>
+        <p>Job Type:Full-Time</p>
+        <p>Salary:¥10,000,000 / year </p>
+        <button class="favorite-btn">⭐</button>
         <a href="#" class="apply-btn">Apply Now</a>
       </div>
 
@@ -141,6 +190,9 @@
         <h3>Cloud Engineer</h3>
         <p>Company: Netflix</p>
         <p>Location:Mumbai,India</p>
+        <p>Job Type:Full-Time</p>
+        <p>Salary: ₹14,00,000 / year </p>
+        <button class="favorite-btn">⭐</button>
         <a href="#" class="apply-btn">Apply Now</a>
       </div>
 
@@ -150,6 +202,9 @@
   <h3>AI/ML Engineer</h3>
   <p>Company: IBM</p>
   <p>Location:Bangalore,India</p>
+  <p>Job Type:Full-Time</p>
+  <p>Salary: ₹16,00,000 / year </p>
+  <button class="favorite-btn">⭐</button>
   <a href="#" class="apply-btn">Apply Now</a>
 </div>
 
@@ -159,10 +214,150 @@
   <h3>Database Administrator</h3>
   <p>Company: Oracle</p>
   <p>Location: Netherlands</p>
+  <p>Job Type:Full-Time</p>
+  <p>Salary:€70,000 / year </p>
+  <button class="favorite-btn">⭐</button>
   <a href="#" class="apply-btn">Apply Now</a>
 </div>
 
     </div>
+
+    <!-- Popup Apply Form -->
+<div class="popup-overlay" id="applyForm">
+  <div class="popup-form">
+    <span class="close-btn" id="closeForm">&times;</span>
+    <h3>Apply for Job</h3>
+    <form>
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your full name" required>
+
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your email" required>
+
+      <label>Phone Number</label>
+      <input type="tel" placeholder="Enter your phone number" required>
+
+      <label>Job Role</label>
+      <select required>
+        <option>Select job role</option>
+        <option>Software Engineer</option>
+        <option>Data Analyst</option>
+        <option>Frontend Developer</option>
+        <option>UI/UX Designer</option>
+        <option>Marketing Intern</option>
+      </select>
+
+      <label>Upload Resume</label>
+      <input type="file" accept=".pdf,.doc,.docx" required>
+
+      <label>Message (Optional)</label>
+      <textarea rows="3" placeholder="Tell us briefly about yourself"></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<!-- JavaScript for Popup -->
+<script>
+  const applyButtons = document.querySelectorAll('.apply-btn');
+  const popup = document.getElementById('applyForm');
+  const closeBtn = document.getElementById('closeForm');
+
+  applyButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      popup.style.display = 'flex';
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === popup) popup.style.display = 'none';
+  });
+</script>
+
+<style>
+  /* Popup Form Styling */
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(7, 29, 41, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .popup-form {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px 40px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    text-align: left;
+    animation: fadeIn 0.4s ease-in-out;
+    position: relative;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+  }
+
+  .popup-form h3 {
+    color: #071d29;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .popup-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #071d29;
+  }
+
+  .popup-form input, 
+  .popup-form select,
+  .popup-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 0.95rem;
+  }
+
+  .popup-form button {
+    background: linear-gradient(135deg, #ff7f50, #ffb347);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .popup-form button:hover {
+    background: linear-gradient(135deg, #ff6a2c, #ff9f1a);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 10px; right: 20px;
+    color: #ff7f50;
+    font-size: 30px;
+    cursor: pointer;
+  }
+</style>
   </div>
 </section>
 
@@ -240,6 +435,7 @@
     </div>
   </div>
 </section>
+
 
 <!-- why JobNest section -->
 
@@ -419,15 +615,157 @@
         <!-- Map -->
         <div class="map-container">
           <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.8809392589347!2d77.59456231538748!3d12.97159859085702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670b56e0b8f%3A0x5f25ffce5a1f9d3b!2sBangalore%2C%20India!5e0!3m2!1sen!2sus!4v1696342116253!5m2!1sen!2sus" 
+           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.8809392589347!2d77.59456231538748!3d12.97159859085702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670b56e0b8f%3A0x5f25ffce5a1f9d3b!2sBangalore%2C%20India!5e0!3m2!1sen!2sus!4v1696342116253!5m2!1sen!2sus" 
             width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
           </iframe>
         </div>
       </div>
     </div>
+
+
+    <!-- ====== Footer / Copyright Section ====== -->
+<footer class="footer">
+  <p>© 2025 <span>JobNest</span>. All Rights Reserved.</p>
+  <p class="footer-links">
+    <a href="#home">Home</a> |
+    <a href="#explore-jobs">Explore Jobs</a> |
+    <a href="#top-companies">Top Companies</a>  |
+    <a href="#why-jobnest">Why JobNest</a> |
+    <a href="#about">About</a> |
+    <a href="#testimonals">Testimonals</a> |
+    <a href="#contact">Contact</a>
+  </p>
+</footer>
+
+<style>
+  .footer {
+    background-color: #071d29;
+    color: #fff;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 0.95rem;
+    margin-top: 40px;
+  }
+
+  .footer span {
+    color: #ff7f50;
+    font-weight: 600;
+  }
+
+  .footer-links {
+    margin-top: 8px;
+  }
+
+  .footer-links a {
+    color: #ffb347;
+    text-decoration: none;
+    margin: 0 8px;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: #fff;
+  }
+</style>
+
+
   </div>
 </section>
 
-    <script src="script.js"></script>
+<!-- <script>
+  document.getElementById("searchJobsBtn").addEventListener("click", function() {
+    const jobSection = document.getElementById("jobResults");
+    jobSection.style.display = "block";
+    jobSection.scrollIntoView({ behavior: "smooth" });
+    });
+</script> -->
+
+
+<script>
+// Open Popup
+document.getElementById('openLogin').addEventListener('click', function(){
+  document.getElementById('authPopup').style.display = 'flex';
+  showLogin();
+});
+document.getElementById('openSignup').addEventListener('click', function(){
+  document.getElementById('authPopup').style.display = 'flex';
+  showSignup();
+});
+
+// Close Popup
+document.getElementById('closeAuth').addEventListener('click', function(){
+  document.getElementById('authPopup').style.display = 'none';
+});
+window.addEventListener('click', function(e){
+  if(e.target == document.getElementById('authPopup')){
+    document.getElementById('authPopup').style.display = 'none';
+  }
+});
+
+// Toggle Forms
+const loginToggle = document.getElementById('loginToggle');
+const signupToggle = document.getElementById('signupToggle');
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+
+loginToggle.addEventListener('click', showLogin);
+signupToggle.addEventListener('click', showSignup);
+
+function showLogin(){
+  loginForm.style.display = 'flex';
+  signupForm.style.display = 'none';
+  loginToggle.classList.add('active');
+  signupToggle.classList.remove('active');
+}
+
+function showSignup(){
+  signupForm.style.display = 'flex';
+  loginForm.style.display = 'none';
+  signupToggle.classList.add('active');
+  loginToggle.classList.remove('active');
+}
+</script>
+
+
+<script>
+  const bellIcon = document.querySelector(".nav-notification i");
+  const notifDropdown = document.querySelector(".notif-dropdown");
+
+  bellIcon.addEventListener("click", (e) => {
+    e.stopPropagation();
+    notifDropdown.classList.toggle("show");
+  });
+
+  window.addEventListener("click", (e) => {
+    if (!notifDropdown.contains(e.target) && !bellIcon.contains(e.target)) {
+      notifDropdown.classList.remove("show");
+    }
+  });
+
+  document.querySelector(".clear-btn").addEventListener("click", () => {
+    notifDropdown.querySelector("ul").innerHTML =
+      "<li>No new notifications 🎉</li>";
+  });
+</script>
+
+
+<script>
+  // Select the button
+  const homeSearchBtn = document.querySelector('.home .search-btn');
+
+  // Scroll to the Explore Jobs section when clicked
+  homeSearchBtn.addEventListener('click', () => {
+    const exploreSection = document.getElementById('explore-jobs');
+    exploreSection.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+
+
+
+
+    <script src="script.js">
+    </script>
+
 </body>
 </html>
