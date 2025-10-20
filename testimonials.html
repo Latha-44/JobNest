@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobNest - Testimonials</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f7fa;
+  color: #071d29;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 50px 0;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+p.subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 50px;
+}
+
+/* Carousel styling */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  padding: 40px 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.testimonial-card {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  text-align: center;
+}
+
+.testimonial-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.testimonial-card h3 {
+  font-size: 1.3rem;
+  margin: 10px 0 5px;
+}
+
+.testimonial-card span {
+  display: block;
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.testimonial-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* Buttons */
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ff7f50;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.carousel-button:hover {
+  background: #ff9f1a;
+}
+
+#prev {
+  left: 10px;
+}
+
+#next {
+  right: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>What Our Users Say</h2>
+  <p class="subtitle">Hear from job seekers who found their dream job with JobNest!</p>
+
+  <div class="carousel">
+    <div class="carousel-track">
+      <div class="testimonial-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.Fd9FpzhrFkFZ3wN-uBD3lwHaHa?pid=Api&P=0&h=180" alt="User 1">
+        <h3>Emily Johnson</h3>
+        <span>Software Developer</span>
+        <p>"JobNest made job hunting so easy! I found my current role within weeks and love the smooth interface."</p>
+      </div>
+      <div class="testimonial-card">
+        <img src="https://imgcdn.stablediffusionweb.com/2025/3/6/176ea732-f86b-4415-a38c-1269dce9c692.jpg" alt="User 2">
+        <h3>Michael Smith</h3>
+        <span>Data Analyst</span>
+        <p>"The notifications and saved jobs feature really helped me stay on top of opportunities. Highly recommend JobNest!"</p>
+      </div>
+      <div class="testimonial-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.ktk9DF2Q7VHJC97Ob0hhUQHaGq?pid=Api&P=0&h=180" alt="User 3">
+        <h3>Sarah Lee</h3>
+        <span>UI/UX Designer</span>
+        <p>"I loved how professional and user-friendly the platform is. The recruiters’ chat feature is a game changer."</p>
+      </div>
+      <div class="testimonial-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.yOMQnAyXsOVlZ4pg5k1eNQAAAA?pid=Api&P=0&h=180" alt="User 4">
+        <h3>David Wilson</h3>
+        <span>Marketing Specialist</span>
+        <p>"JobNest helped me land interviews faster than any other job app. The alerts feature is amazing!"</p>
+      </div>
+    </div>
+
+    <button class="carousel-button" id="prev"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-button" id="next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+</div>
+
+<script>
+const track = document.querySelector('.carousel-track');
+const cards = Array.from(track.children);
+const nextButton = document.getElementById('next');
+const prevButton = document.getElementById('prev');
+let currentIndex = 0;
+
+function updateCarousel() {
+  track.style.transform = 'translateX(-' + currentIndex * 100 + '%)';
+}
+
+nextButton.addEventListener('click', () => {
+  currentIndex = (currentIndex + 1) % cards.length;
+  updateCarousel();
+});
+
+prevButton.addEventListener('click', () => {
+  currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+  updateCarousel();
+});
+</script>
+
+</body>
+</html>

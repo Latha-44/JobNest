@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobNest Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  body { margin:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f4f7f8; transition:0.3s;}
+  a { text-decoration:none; color:inherit;}
+  button { cursor:pointer;}
+
+  /* Sidebar */
+  .sidebar { position:fixed; top:0; left:0; width:250px; height:100%; background:#071d29; color:#fff; display:flex; flex-direction:column; padding-top:20px;}
+  .sidebar h2 { text-align:center; margin-bottom:30px; font-weight:600;}
+  .sidebar a { padding:15px 20px; display:flex; align-items:center; gap:15px; transition:0.3s; color:#fff;}
+  .sidebar a:hover { background:#0e2a3a; border-radius:8px;}
+  .sidebar a i { font-size:18px;}
+
+  /* Main Content */
+  .main-content { margin-left:250px; padding:20px;}
+  h1.section-title { color:#071d29; margin-bottom:20px;}
+
+  /* Cards */
+  .card-container { display:flex; flex-wrap:wrap; gap:20px;}
+  .card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.1); flex:1 1 calc(33.33% - 40px); min-width:250px; position:relative; transition:0.2s;}
+  .card:hover { transform:translateY(-5px);}
+  .card img { width:50px; height:50px; object-fit:contain;}
+  .card h3 { margin:10px 0 5px 0; color:#071d29;}
+  .card p { margin:5px 0; font-size:14px; color:#333;}
+  .card button { background:linear-gradient(135deg,#ff7f50,#ffb347); color:#fff; border:none; padding:8px 15px; border-radius:50px; font-weight:bold; margin-top:10px; transition:0.3s;}
+  .card button:hover { background:linear-gradient(135deg,#ff6a2c,#ff9f1a);}
+
+  /* Profile */
+  .profile-info { display:flex; flex-direction:column; align-items:center; text-align:center; gap:15px; padding:20px; background:#fff; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.1); max-width:400px; margin-bottom:20px;}
+  .profile-info img { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #ff7f50;}
+  .profile-info input { width:100%; padding:8px; border-radius:8px; border:1px solid #ccc; margin-bottom:10px;}
+
+  /* Popups */
+  .popup-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(7,29,41,0.85); justify-content:center; align-items:center; z-index:1000; }
+  .popup-form { background:#fff; border-radius:15px; padding:30px 40px; width:90%; max-width:450px; box-shadow:0 8px 25px rgba(0,0,0,0.2); text-align:left; position:relative;}
+  .popup-form h3 { color:#071d29; text-align:center; margin-bottom:20px;}
+  .popup-form label { display:block; margin-bottom:5px; font-weight:600; color:#071d29;}
+  .popup-form input, .popup-form select, .popup-form textarea { width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1px solid #ccc; font-size:0.95rem;}
+  .popup-form button { width:100%; background: linear-gradient(135deg,#ff7f50,#ffb347); color:#fff; border:none; padding:10px 0; border-radius:50px; font-weight:bold;}
+  .popup-form button:hover { background:linear-gradient(135deg,#ff6a2c,#ff9f1a);}
+  .close-btn { position:absolute; top:10px; right:20px; color:#ff7f50; font-size:30px; cursor:pointer;}
+
+  /* Dark Mode */
+  body.dark-mode { background:#121212; color:#f4f7f8;}
+  body.dark-mode .sidebar { background:#0a1b2a;}
+  body.dark-mode .sidebar a:hover { background:#112438;}
+  body.dark-mode .card { background:#1e1e1e; color:#f4f7f8;}
+  body.dark-mode .profile-info { background:#1e1e1e; color:#f4f7f8;}
+  body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background:#2c2c2c; color:#f4f7f8; border:1px solid #555;}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>JobNest</h2>
+  <a href="#" onclick="showSection('profile')"><i class="fas fa-user"></i>Profile</a>
+  <a href="#" onclick="showSection('applied')"><i class="fas fa-briefcase"></i>Applied Jobs</a>
+  <a href="#" onclick="showSection('saved')"><i class="fas fa-bookmark"></i>Saved Jobs</a>
+  <a href="#" onclick="showSection('recommended')"><i class="fas fa-star"></i>Recommended Jobs</a>
+  <a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i>Settings</a>
+  <a href="#" onclick="showSection('resume-builder')"><i class="fas fa-file-alt"></i>Resume Builder</a>
+  <a href="index.html"><i class="fas fa-sign-out-alt"></i>Logout</a>
+</div>
+
+<div class="main-content">
+
+  <!-- Profile -->
+  <div id="profile" class="section">
+    <h1 class="section-title">Your Profile</h1>
+    <div class="profile-info">
+      <img src="https://via.placeholder.com/150" alt="Profile Image">
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email">
+      <input type="text" placeholder="Highest Qualification">
+      <input type="text" placeholder="Skills (comma separated)">
+      <button onclick="alert('Profile Updated Successfully!')">Update Profile</button>
+    </div>
+  </div>
+
+  <!-- Applied Jobs -->
+  <div id="applied" class="section" style="display:none;">
+    <h1 class="section-title">Applied Jobs</h1>
+    <div class="card-container">
+      <div class="card">
+        <img src="https://1000logos.net/wp-content/uploads/2021/05/Google-logo.png" alt="Google">
+        <h3>Frontend Developer</h3>
+        <p>Company: Google</p>
+        <p>Location: Bangalore, India</p>
+        <button onclick="openPopup('View Details', 'You applied for Frontend Developer at Google. Responsibilities include developing UI components, maintaining design consistency, collaborating with UX team.')">View Details</button>
+        <button onclick="openPopup('Withdraw Job', 'Are you sure you want to withdraw your application?')">Withdraw</button>
+      </div>
+      <div class="card">
+        <img src="https://1000logos.net/wp-content/uploads/2021/04/Microsoft-logo.png" alt="Microsoft">
+        <h3>Data Analyst</h3>
+        <p>Company: Microsoft</p>
+        <p>Location: Hyderabad, India</p>
+        <button onclick="openPopup('View Details', 'You applied for Data Analyst at Microsoft. Responsibilities include analyzing data trends and creating reports.')">View Details</button>
+        <button onclick="openPopup('Withdraw Job', 'Are you sure you want to withdraw your application?')">Withdraw</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Jobs -->
+  <div id="saved" class="section" style="display:none;">
+    <h1 class="section-title">Saved Jobs</h1>
+    <div class="card-container">
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM">
+        <h3>AI/ML Engineer</h3>
+        <p>Company: IBM</p>
+        <p>Location: Bangalore, India</p>
+        <button onclick="openPopup('View Details', 'AI/ML Engineer at IBM. Work with AI technologies and machine learning models.')">View Details</button>
+        <button onclick="openPopup('Remove Saved Job', 'Are you sure you want to remove this job from your saved list?')">Remove</button>
+      </div>
+      <div class="card">
+        <img src="https://1000logos.net/wp-content/uploads/2017/05/Netflix-Logo.png" alt="Netflix">
+        <h3>Cloud Engineer</h3>
+        <p>Company: Netflix</p>
+        <p>Location: Mumbai, India</p>
+        <button onclick="openPopup('View Details', 'Cloud Engineer at Netflix. Build and maintain cloud infrastructure.')">View Details</button>
+        <button onclick="openPopup('Remove Saved Job', 'Are you sure you want to remove this job from your saved list?')">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommended Jobs -->
+  <div id="recommended" class="section" style="display:none;">
+    <h1 class="section-title">Recommended Jobs</h1>
+    <div class="card-container">
+      <div class="card">
+        <img src="https://1000logos.net/wp-content/uploads/2017/05/Netflix-Logo.png" alt="Netflix">
+        <h3>Cloud Engineer</h3>
+        <p>Company: Netflix</p>
+        <p>Location: Mumbai, India</p>
+        <button onclick="openApplyForm('Cloud Engineer at Netflix')">Apply</button>
+      </div>
+      <div class="card">
+        <img src="https://1000logos.net/wp-content/uploads/2017/05/Tesla-Logo.png" alt="Tesla">
+        <h3>Embedded Systems Engineer</h3>
+        <p>Company: Tesla</p>
+        <p>Location: Tokyo, Japan</p>
+        <button onclick="openApplyForm('Embedded Systems Engineer at Tesla')">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="section" style="display:none;">
+    <h1 class="section-title">Settings</h1>
+    <div class="card-container">
+      <div class="card">
+        <h3>Change Password</h3>
+        <input type="password" placeholder="Current Password">
+        <input type="password" placeholder="New Password">
+        <button onclick="alert('Password Updated Successfully!')">Update Password</button>
+      </div>
+
+      <div class="card">
+        <h3>Notification Preferences</h3>
+        <label><input type="checkbox" checked> Email Notifications</label>
+        <label><input type="checkbox"> SMS Notifications</label>
+        <button onclick="alert('Preferences Updated!')">Update Preferences</button>
+      </div>
+
+      <div class="card">
+        <h3>Theme</h3>
+        <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+      </div>
+
+      <div class="card">
+        <h3>Delete Account</h3>
+        <button onclick="alert('Account deletion request submitted!')">Delete Account</button>
+      </div>
+
+      <div class="card">
+        <h3>Update Email</h3>
+        <input type="email" placeholder="New Email">
+        <button onclick="alert('Email Updated Successfully!')">Update Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Builder -->
+  <div id="resume-builder" class="section" style="display:none;">
+    <h1 class="section-title">Resume Builder</h1>
+    <div style="background:#fff; padding:40px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); max-width:700px; margin:auto;">
+      <form id="resumeForm" style="display:flex; flex-direction:column; gap:15px;">
+        <label>Full Name</label><input id="rname" type="text" placeholder="Enter your full name" required>
+        <label>Email</label><input id="remail" type="email" placeholder="Enter your email" required>
+        <label>Phone</label><input id="rphone" type="tel" placeholder="Enter your phone number" required>
+        <label>Education</label><textarea id="reducation" placeholder="Enter your educational qualifications" rows="3" required></textarea>
+        <label>Skills</label><textarea id="rskills" placeholder="List your skills" rows="3" required></textarea>
+        <label>Experience</label><textarea id="rexperience" placeholder="Mention your experience or internships" rows="3"></textarea>
+        <label>LinkedIn URL</label><input id="rlinkedin" type="url" placeholder="https://linkedin.com/in/yourprofile">
+        <label>GitHub URL</label><input id="rgithub" type="url" placeholder="https://github.com/yourusername">
+        <button type="button" onclick="generatePDF()">Download Resume (PDF)</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<!-- Popups -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-form">
+    <span class="close-btn" onclick="closePopup()">&times;</span>
+    <h3 id="popupTitle"></h3>
+    <p id="popupContent"></p>
+  </div>
+</div>
+
+<div class="popup-overlay" id="applyOverlay">
+  <div class="popup-form">
+    <span class="close-btn" onclick="closeApplyForm()">&times;</span>
+    <h3 id="applyJobTitle"></h3>
+    <form>
+      <label>Full Name</label><input type="text" placeholder="Enter your full name" required>
+      <label>Email</label><input type="email" placeholder="Enter your email" required>
+      <label>Phone</label><input type="tel" placeholder="Enter your phone number" required>
+      <label>Upload Resume</label><input type="file" accept=".pdf,.doc,.docx" required>
+      <button type="submit">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s => s.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+
+function openPopup(title, content){
+  document.getElementById('popupTitle').innerText = title;
+  document.getElementById('popupContent').innerText = content;
+  document.getElementById('popupOverlay').style.display = 'flex';
+}
+
+function closePopup(){
+  document.getElementById('popupOverlay').style.display = 'none';
+}
+
+function openApplyForm(job){
+  document.getElementById('applyJobTitle').innerText = job;
+  document.getElementById('applyOverlay').style.display = 'flex';
+}
+
+function closeApplyForm(){
+  document.getElementById('applyOverlay').style.display = 'none';
+}
+
+function toggleDarkMode(){
+  document.body.classList.toggle('dark-mode');
+}
+
+function generatePDF(){
+  const element = document.getElementById('resumeForm');
+  html2pdf().from(element).save('JobNest_Resume.pdf');
+}
+</script>
+
+</body>
+</html>

@@ -23,6 +23,11 @@ document.querySelectorAll('.navbar a').forEach(link => {
 
 
 
+
+
+
+
+
 // Search Jobs button click demo
 document.querySelector('.search-btn').addEventListener('click', () => {
     alert('Redirecting to job search page...');

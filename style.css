@@ -413,6 +413,9 @@ nav ul li a:hover {
 
 
 
+
+
+
 /* Hero Section */
 .home {
     display: flex;
@@ -719,6 +722,47 @@ color:gold;
   transform: translateY(-10px);
   box-shadow: 0 10px 25px rgba(255, 183, 71, 0.4);
 }
+
+
+/* ===== View More Button Styling ===== */
+.company-card button {
+  background: linear-gradient(135deg, #0078ff, #00d4ff);
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0, 136, 255, 0.3);
+}
+
+.company-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 136, 255, 0.5);
+  background: linear-gradient(135deg, #00b4ff, #0078ff);
+}
+
+.company-card button:active {
+  transform: scale(0.97);
+  background: linear-gradient(135deg, #0066cc, #00aaff);
+}
+.company-card {
+  transition: all 0.3s ease;
+}
+
+.company-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+
+
+
+
+
+
 
 /* why jobnest */
 

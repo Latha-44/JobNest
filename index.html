@@ -61,8 +61,8 @@
     <!-- Login Form -->
     <form id="loginForm" class="auth-form">
       <h2>Login</h2>
-      <input type="email" placeholder="Email" required>
-      <input type="password" placeholder="Password" required>
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
       <button type="submit">Login</button>
     </form>
 
@@ -77,9 +77,14 @@
     </form>
   </div>
 </div>
-
-
     </header>
+
+<section id="userDashboard" style="display:none; padding:20px; background:#f1f1f1;">
+  <h2>Welcome to Your Dashboard!</h2>
+  <p>Here you can see your applied jobs, saved jobs, and account info.</p>
+</section>
+
+
 
     <!-- Home / Hero Section -->
     <section class="home" id="home">
@@ -89,16 +94,18 @@
             <div class="buttons">
                 <button class="search-btn">Search Jobs</button>
             </div>
-
-
-
         </div>
+
+        
         
         <div class="home-image">
             <img src="homeimg.png" alt="Job Search Illustration">
         </div>
     </section>
 
+
+
+    
 
     <!-- jobs section -->
 
@@ -133,7 +140,7 @@
         <p>Job Type:Full-time</p>
         <p>Salary: ₹15,00,000 / year </p>
         <button class="favorite-btn">⭐</button>
-        <a href="#" class="apply-btn">Apply Now</a>
+        <a href="apply.html" class="apply-btn">Apply Now</a>
       </div>
 
       <!-- Job Card 2 -->
@@ -145,7 +152,7 @@
         <p>Job Type:Full-Time</p>
         <p>Salary: ₹12,00,000 / year </p>
         <button class="favorite-btn">⭐</button>
-        <a href="#" class="apply-btn">Apply Now</a>
+        <a href="apply.html" class="apply-btn">Apply Now</a>
       </div>
 
       <!-- Job Card 3 -->
@@ -157,7 +164,7 @@
         <p>Job Type:Contract</p>
         <p>Salary: $80,000 / year </p>
         <button class="favorite-btn">⭐</button>
-        <a href="#" class="apply-btn">Apply Now</a>
+        <a href="apply.html" class="apply-btn">Apply Now</a>
       </div>
 
       <!-- Job Card 4 -->
@@ -169,7 +176,7 @@
         <p>Job Type:Full-Time</p>
         <p>Salary: €70,000 / year </p>
         <button class="favorite-btn">⭐</button>
-        <a href="#" class="apply-btn">Apply Now</a>
+        <a href="apply.html" class="apply-btn">Apply Now</a>
       </div>
 
       <!-- Job Card 5 -->
@@ -181,7 +188,7 @@
         <p>Job Type:Full-Time</p>
         <p>Salary:¥10,000,000 / year </p>
         <button class="favorite-btn">⭐</button>
-        <a href="#" class="apply-btn">Apply Now</a>
+        <a href="apply.html" class="apply-btn">Apply Now</a>
       </div>
 
       <!-- Job Card 6 -->
@@ -193,7 +200,7 @@
         <p>Job Type:Full-Time</p>
         <p>Salary: ₹14,00,000 / year </p>
         <button class="favorite-btn">⭐</button>
-        <a href="#" class="apply-btn">Apply Now</a>
+        <a href="apply.html" class="apply-btn">Apply Now</a>
       </div>
 
       <!-- Job Card 7 -->
@@ -205,8 +212,9 @@
   <p>Job Type:Full-Time</p>
   <p>Salary: ₹16,00,000 / year </p>
   <button class="favorite-btn">⭐</button>
-  <a href="#" class="apply-btn">Apply Now</a>
+  <a href="apply.html" class="apply-btn">Apply Now</a>
 </div>
+
 
 <!-- Job Card 8 -->
 <div class="job-card">
@@ -214,10 +222,11 @@
   <h3>Database Administrator</h3>
   <p>Company: Oracle</p>
   <p>Location: Netherlands</p>
+
   <p>Job Type:Full-Time</p>
   <p>Salary:€70,000 / year </p>
   <button class="favorite-btn">⭐</button>
-  <a href="#" class="apply-btn">Apply Now</a>
+  <a href="apply.html" class="apply-btn">Apply Now</a>
 </div>
 
     </div>
@@ -376,65 +385,249 @@
       <div class="company-card">
         <img src="https://1000logos.net/wp-content/uploads/2021/05/Google-logo.png" alt="Google Logo">
         <p>Google</p>
+        <button>View More</button>
       </div>
 
       <div class="company-card">
         <img src="https://1000logos.net/wp-content/uploads/2021/04/Microsoft-logo.png" alt="Microsoft Logo">
         <p>Microsoft</p>
+        <button>View More</button>
       </div>
 
       <div class="company-card">
         <img src="amazon1.png" alt="Amazon Logo">
         <p>Amazon</p>
+        <button>View More</button>
       </div>
 
       <div class="company-card">
         <img src="tcs11.jpg" alt="TCS Logo">
         <p>TCS</p>
+        <button>View More</button>
       </div>
 
       <div class="company-card">
         <img src="c:\Users\latha\Downloads\wipro-new-logo-png_seeklogo-360291.png" alt="Wipro Logo">
         <p>Wipro</p>
+        <button>View More</button>
       </div>
 
       <div class="company-card">
         <img src="c:\Users\latha\Downloads\infosys-limited-logo-png_seeklogo-289643.png" alt="Infosys Logo">
         <p>Infosys</p>
+        <button>View More</button>
       </div>
 
       <div class="company-card">
         <img src="c:\Users\latha\Downloads\adobe-logo-png_seeklogo-3451.png" alt="Adobe Logo">
         <p>Adobe</p>
+        <button>View More</button>
       </div>
 
       <div class="company-card">
         <img src="c:\Users\latha\Downloads\capgemini-logo-png_seeklogo-25893.png" alt="Capgemini Logo">
         <p>Capgemini</p>
+        <button>View More</button>
       </div>
 
       <div class="company-card">
   <img src="https://1000logos.net/wp-content/uploads/2017/05/Netflix-Logo.png" alt="Netflix Logo">
   <p>Netflix</p>
+   <button>View More</button>
 </div>
 
 <div class="company-card">
   <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM Logo">
   <p>IBM</p>
+  <button>View More</button>
 </div>
 
 <div class="company-card">
   <img src="c:\Users\latha\Downloads\hcl-logo-png_seeklogo-65799.png" alt="HCL Logo">
   <p>HCL</p>
+  <button>View More</button>
 </div>
 
 <div class="company-card">
   <img src="c:\Users\latha\Downloads\deloitte-logo-png_seeklogo-218990.png" alt="Deloitte Logo">
   <p>Deloitte</p>
+  <button>View More</button>
 </div>
     </div>
   </div>
 </section>
+
+
+<!-- ====== Company Info Popups ====== -->
+<div class="company-popup-overlay" id="companyPopup">
+  <div class="company-popup">
+    <span class="close-popup">&times;</span>
+    <img id="popupLogo" src="" alt="Company Logo">
+    <h2 id="popupName"></h2>
+    <p id="popupDesc"></p>
+    <p id="popupGrad"></p>
+  </div>
+</div>
+
+<!-- ====== JavaScript for Popup ====== -->
+<script>
+  // Company data
+  const companyInfo = {
+    "Google": {
+      logo: "https://1000logos.net/wp-content/uploads/2021/05/Google-logo.png",
+      desc:"Google is a global technology leader specializing in internet services, software, and hardware. It is renowned for products like Search, Android, Chrome, Gmail, and YouTube. Google encourages a culture of innovation and offers vast opportunities for software developers, AI researchers, and data scientists worldwide.",
+      grad: "Eligible Degrees: B.Tech / M.Tech / MCA with strong computer science fundamentals and problem-solving skills."
+    },
+    "Microsoft": {
+      logo: "https://1000logos.net/wp-content/uploads/2021/04/Microsoft-logo.png",
+      desc: "Microsoft Corporation develops, licenses, and supports a range of software products, services, and devices. It is best known for Windows, Office, Azure, and Xbox. Microsoft promotes creativity, teamwork, and leadership through its modern work culture and technological ecosystem.",
+      grad: "Eligible Degrees: B.Tech / B.E / M.Sc (CS) with skills in programming,cloud computing,and AI."
+    },
+    "Amazon": {
+      logo: "amazon1.png",
+      desc: "Amazon is one of the world’s largest technology companies focusing on e-commerce, cloud computing, digital streaming, and AI. It provides a dynamic work environment where innovation and customer obsession are at the core of every project.",
+      grad: "Eligible Degrees: B.Tech / M.Tech / MBA with skills in data analytics,machine learning or operations."
+    },
+    "TCS": {
+      logo: "tcs11.jpg",
+      desc:"Tata Consultancy Services (TCS) is India’s leading IT services and consulting company. It offers IT solutions, digital transformation, and business process services across industries. TCS values learning, ethics,and long-term career growth",
+      grad: "Eligible Degrees: B.Tech / M.Tech / B.Sc / BCA with a passion for coding and technology"
+    },
+    "Wipro": {
+      logo: "c:\\Users\\latha\\Downloads\\wipro-new-logo-png_seeklogo-360291.png",
+      desc: "Wipro is a global information technology, consulting, and business process services company. It delivers innovative solutions leveraging digital technologies such as cloud, analytics, AI, and automation to help clients succeed in the digital world.",
+      grad: "Eligible Degrees: B.Tech / M.Tech / MCA, with analytical and programming skills."
+    },
+    "Infosys": {
+      logo: "c:\\Users\\latha\\Downloads\\infosys-limited-logo-png_seeklogo-289643.png",
+      desc: "Infosys is a global leader in technology services and consulting. It helps clients in 50+ countries navigate digital transformation. Infosys emphasizes continuous learning, innovation, and career development for employees.",
+      grad: "Eligible Degrees: B.Tech / B.E / BCA / MCA with solid understanding of software engineering."
+    },
+    "Adobe": {
+      logo: "c:\\Users\\latha\\Downloads\\adobe-logo-png_seeklogo-3451.png",
+      desc: "Adobe is known for creativity and design software such as Photoshop, Illustrator, and Acrobat. It also leads in digital marketing and content solutions, empowering creative professionals around the world to express their ideas visually.",
+      grad: "Eligible Degrees: B.Tech / B.E / M.Sc (IT) with skills in design,programming and UX/UI."
+    },
+    "Capgemini": {
+      logo: "c:\\Users\\latha\\Downloads\\capgemini-logo-png_seeklogo-25893.png",
+      desc: "Capgemini is a global leader in consulting, technology services, and digital transformation. It is driven by innovation to address clients’ complex business challenges and focuses on teamwork, inclusivity, and career growth.",
+      grad: "Eligible Degrees: B.Tech / M.Tech / BCA,with knowledge of software development and communication skills."
+    },
+    "Netflix": {
+      logo: "https://1000logos.net/wp-content/uploads/2017/05/Netflix-Logo.png",
+      desc: "Netflix is the world’s leading streaming entertainment platform, producing and distributing a wide range of original films and series. The company values creativity, data-driven decisions, and cutting-edge technology to deliver personalized experiences.",
+      grad: "Eligible Degrees: B.Tech / B.E / M.Sc (CS) with interested in AI,machine learning,and data engineering."
+    },
+    "IBM": {
+      logo: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
+      desc: "IBM (International Business Machines Corporation) is a global leader in hybrid cloud and AI. It drives innovation through technologies like quantum computing, blockchain, and enterprise AI. IBM offers vast opportunities for research and technology Enthusiasts.",
+      grad: "Eligible Degrees: B.Tech / M.Tech / MCA with knowledge in cloud,AI,or system programming."
+    },
+    "HCL": {
+      logo: "c:\\Users\\latha\\Downloads\\hcl-logo-png_seeklogo-65799.png",
+      desc: "HCL Technologies is a global IT company providing digital, technology, and engineering services. It emphasizes innovation, trust, and continuous learning to help organizations reimagine their businesses for the digital age.",
+      grad: "Eligible Degrees: B.Tech / B.E / BCA with practical exposure to programming and databases."
+    },
+    "Deloitte": {
+      logo: "c:\\Users\\latha\\Downloads\\deloitte-logo-png_seeklogo-218990.png",
+      desc: "Deloitte is one of the Big Four professional services firms, providing audit, consulting, tax, and advisory services. It focuses on strategic problem-solving, leadership, and technological transformation across industries.",
+      grad: "Eligible Degrees: B.Com / MBA / B.Tech with strong analytical,financial,or management skills."
+    }
+  };
+
+  // Popup functionality
+  const popupOverlay = document.getElementById("companyPopup");
+  const popupLogo = document.getElementById("popupLogo");
+  const popupName = document.getElementById("popupName");
+  const popupDesc = document.getElementById("popupDesc");
+  const popupGrad = document.getElementById("popupGrad");
+  const closePopup = document.querySelector(".close-popup");
+
+  document.querySelectorAll(".company-card button").forEach(button => {
+    button.addEventListener("click", e => {
+      const company = e.target.previousElementSibling.textContent.trim();
+      const data = companyInfo[company];
+      if (data) {
+        popupLogo.src = data.logo;
+        popupName.textContent = company;
+        popupDesc.textContent = data.desc;
+        popupGrad.textContent = data.grad;
+        popupOverlay.classList.add("show");
+      }
+    });
+  });
+
+  closePopup.addEventListener("click", () => popupOverlay.classList.remove("show"));
+  popupOverlay.addEventListener("click", e => {
+    if (e.target === popupOverlay) popupOverlay.classList.remove("show");
+  });
+</script>
+
+<!-- ====== CSS for Company Popup ====== -->
+<style>
+  .company-popup-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: 0.3s ease-in-out;
+  }
+
+  .company-popup-overlay.show {
+    display: flex;
+  }
+
+  .company-popup {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .company-popup img {
+    width: 120px;
+    margin-bottom: 15px;
+  }
+
+  .company-popup h2 {
+    color: #333;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+
+  .company-popup p {
+    color: #555;
+    line-height: 1.5;
+    font-size: 1rem;
+    margin: 5px 0;
+  }
+
+  .close-popup {
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 28px;
+    color: #ff5a5a;
+    cursor: pointer;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1);}
+  }
+</style>
+
+
+
 
 
 <!-- why JobNest section -->
@@ -552,7 +745,31 @@
       </div>
     </div>
   </div>
+
+  <div class="view-more-btn"></div>
+  <a href="testimonials.html" class="btn-professional">View More Testimonials <i class="fas fa-arrow-right"></i></a>
 </section>
+
+
+<style>.btn-professional {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #0072ff, #00c6ff);
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-professional:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  background: linear-gradient(135deg, #005bb5, #00aaff);
+}</style>
 
 
 <!-- contact section -->
@@ -703,7 +920,7 @@ window.addEventListener('click', function(e){
 });
 
 // Toggle Forms
-const loginToggle = document.getElementById('loginToggle');
+const loginToggle= document.getElementById('loginToggle');
 const signupToggle = document.getElementById('signupToggle');
 const loginForm = document.getElementById('loginForm');
 const signupForm = document.getElementById('signupForm');
@@ -757,15 +974,70 @@ function showSignup(){
   homeSearchBtn.addEventListener('click', () => {
     const exploreSection = document.getElementById('explore-jobs');
     exploreSection.scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+
+    <script src="script.js">
+    </script>
+
+
+
+<!-- ====== Login Popup / Dashboard Redirect Script ====== -->
+<script>
+  // Open login popup
+  const openLoginBtn = document.getElementById('openLogin');
+  const authPopup = document.getElementById('authPopup');
+  const closeAuth = document.getElementById('closeAuth');
+
+  openLoginBtn.onclick = () => authPopup.style.display = 'flex';
+  closeAuth.onclick = () => authPopup.style.display = 'none';
+  window.onclick = (e) => { if (e.target === authPopup) authPopup.style.display = 'none'; }
+
+  // Handle login
+  const loginSubmit = document.getElementById('loginForm') || document.getElementById('loginSubmit');
+  loginSubmit.addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent default form submission
+    const email = document.querySelector('#loginForm input[type="email"]').value;
+    const password = document.querySelector('#loginForm input[type="password"]').value;
+
+    if(email && password){
+      // Save email to localStorage
+      localStorage.setItem('userEmail', email);
+
+      // Redirect to dashboard.html
+      window.location.href = 'dashboard.html';
+    } else {
+      alert('Please enter both email and password');
+    }
   });
 </script>
 
 
+<a href="features.html" class="floating-chat-btn">
+  <i class="fas fa-comments"></i>
+</a>
+
+<style>.floating-chat-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: linear-gradient(135deg, #ff7f50, #ffb347);
+  color: #fff;
+  padding: 18px;
+  border-radius: 50%;
+  font-size: 24px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 1000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.floating-chat-btn:hover {
+  background: linear-gradient(135deg, #ff6a2c, #ff9f1a);
+}
+</style>
 
 
-
-    <script src="script.js">
-    </script>
 
 </body>
 </html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application - JobNest</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #071d29;
+      margin-bottom: 20px;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    form button {
+      background: linear-gradient(135deg, #ff7f50, #ffb347);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+    form button:hover {
+      background: linear-gradient(135deg, #ff6a2c, #ff9f1a);
+    }
+    .step {
+      display: none;
+    }
+    .active-step {
+      display: block;
+    }
+    .back-btn {
+      display: block;
+      margin-top: 15px;
+      text-align: center;
+      color: #071d29;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Step 1: Personal Details -->
+  <div class="step active-step" id="step1">
+    <h2>Step 1: Personal Details</h2>
+    <form id="formStep1">
+      <input type="text" id="fullName" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <input type="text" id="study" placeholder="Study / Major" required>
+      <input type="text" id="graduation" placeholder="Graduation Year" required>
+      <input type="number" id="age" placeholder="Age" required>
+      <input type="text" id="address" placeholder="Address" required>
+      <input type="text" id="city" placeholder="City" required>
+      <input type="text" id="state" placeholder="State" required>
+      <input type="text" id="country" placeholder="Country" required>
+      <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+      <button type="submit">Next</button>
+    </form>
+  </div>
+
+  <!-- Step 2: Experience & Skills -->
+  <div class="step" id="step2">
+    <h2>Step 2: Experience & Skills</h2>
+    <form id="formStep2">
+      <input type="text" id="companyExperience" placeholder="Previous Company / Internship" required>
+      <input type="text" id="jobTitle" placeholder="Job Title / Role" required>
+      <textarea id="skills" rows="4" placeholder="Skills & Expertise" required></textarea>
+      <textarea id="projects" rows="4" placeholder="Projects / Portfolio" required></textarea>
+      <button type="submit">Next</button>
+    </form>
+  </div>
+
+  <!-- Step 3: Social Profiles & Submit -->
+  <div class="step" id="step3">
+    <h2>Step 3: Social Profiles & Submit</h2>
+    <form id="formStep3">
+      <input type="url" id="linkedin" placeholder="LinkedIn URL" required>
+      <input type="url" id="github" placeholder="GitHub URL" required>
+      <button type="submit">Submit Application</button>
+    </form>
+    <a href="index.html" class="back-btn">Back to Job Listings</a>
+  </div>
+
+</div>
+
+<script>
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const step3 = document.getElementById('step3');
+
+  const formStep1 = document.getElementById('formStep1');
+  const formStep2 = document.getElementById('formStep2');
+  const formStep3 = document.getElementById('formStep3');
+
+  formStep1.addEventListener('submit', function(e){
+    e.preventDefault();
+    step1.classList.remove('active-step');
+    step2.classList.add('active-step');
+  });
+
+  formStep2.addEventListener('submit', function(e){
+    e.preventDefault();
+    step2.classList.remove('active-step');
+    step3.classList.add('active-step');
+  });
+
+  formStep3.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert("✅ Your application has been submitted successfully!");
+    window.location.href = "index.html"; // Redirect back to index.html
+  });
+</script>
+
+</body>
+</html>
