@@ -71,17 +71,167 @@
 
 <div class="main-content">
 
+
+  <!-- 🌟 Welcome Banner -->
+<div class="welcome-banner">
+  <h2>Welcome back, <span id="userName">User!</span> 👋</h2>
+  <p>We’re glad to see you again — explore jobs, manage applications, or build your resume today.</p>
+  <button onclick="showSection('profile')">View Profile</button>
+</div>
+
+
+<!-- ===== Welcome Banner with Go Back Button ===== -->
+<div class="welcome-banner" 
+     style="display: flex; justify-content: space-between; align-items: center; 
+            background: linear-gradient(135deg, #007bff, #00c6ff); 
+            color: white; padding: 20px 30px; border-radius: 10px; margin-bottom: 25px;">
+  
+  <h2 style="margin: 0; font-size: 24px;">👋 Welcome to Your Dashboard!</h2>
+  
+  <button id="goBackBtn" 
+          style="background-color: white; color: #007bff; border: none; 
+                 padding: 10px 20px; border-radius: 8px; font-weight: 600; 
+                 cursor: pointer; transition: all 0.2s ease;">
+    ⬅ Go Back to Home
+  </button>
+</div>
+
+<script>
+document.getElementById("goBackBtn").addEventListener("click", function() {
+  window.location.href = "index.html"; // redirect to your home page
+});
+</script>
+
+
+<style>
+.welcome-banner {
+  background: linear-gradient(135deg, #ff7f50, #ffb347);
+  color: white;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  margin-bottom: 25px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+.welcome-banner h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.welcome-banner p {
+  margin-bottom: 15px;
+  font-size: 15px;
+  opacity: 0.9;
+}
+.welcome-banner button {
+  background: #fff;
+  color: #ff7f50;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.welcome-banner button:hover {
+  background: #ffe6d1;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+<script>
+  // Optional: personalize banner with saved name
+  const nameInput = document.querySelector('.profile-info input[type="text"]');
+  const userName = localStorage.getItem('userName');
+  if (userName) document.getElementById('userName').textContent = userName;
+
+  // Auto-save name when updated
+  if (nameInput) {
+    nameInput.addEventListener('change', () => {
+      localStorage.setItem('userName', nameInput.value || 'User');
+      document.getElementById('userName').textContent = nameInput.value || 'User';
+    });
+  }
+</script>
+
+
   <!-- Profile -->
   <div id="profile" class="section">
     <h1 class="section-title">Your Profile</h1>
     <div class="profile-info">
-      <img src="https://via.placeholder.com/150" alt="Profile Image">
+      <img src="https://www.bing.com/th/id/OIP.5JbXzPVIhu6I6qsHF8JyUAHaHa?w=197&h=211&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="Profile Image">
       <input type="text" placeholder="Full Name">
       <input type="email" placeholder="Email">
       <input type="text" placeholder="Highest Qualification">
       <input type="text" placeholder="Skills (comma separated)">
       <button onclick="alert('Profile Updated Successfully!')">Update Profile</button>
     </div>
+
+
+    <!-- 📸 Upload New Profile Image Section -->
+<div style="text-align:center; margin-top:15px;">
+  <input type="file" id="uploadImage" accept="image/*" style="display:none;">
+  <button id="uploadBtn" class="upload-btn">📸 Upload New Profile Image</button>
+</div>
+
+<style>
+.upload-btn {
+  background: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.upload-btn:hover {
+  background: #00b4d8;
+  transform: scale(1.05);
+}
+</style>
+
+<script>
+  // Select the upload button and file input
+  const uploadBtn = document.getElementById("uploadBtn");
+  const uploadInput = document.getElementById("uploadImage");
+
+  // Select your existing profile image (the first img on page)
+  const profileImg = document.querySelector("img[alt='Profile Image']");
+
+  // When button clicked → open file picker
+  uploadBtn.addEventListener("click", () => {
+    uploadInput.click();
+  });
+
+  // When user selects image → show it immediately
+  uploadInput.addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (file && profileImg) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        profileImg.src = e.target.result; // Replace the image
+        localStorage.setItem("profileImage", e.target.result); // Save locally
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Load saved image when user revisits dashboard
+  window.addEventListener("load", () => {
+    const savedImage = localStorage.getItem("profileImage");
+    if (savedImage && profileImg) {
+      profileImg.src = savedImage;
+    }
+  });
+</script>
+
+    
+
+    
   </div>
 
   <!-- Applied Jobs -->
@@ -94,7 +244,7 @@
         <p>Company: Google</p>
         <p>Location: Bangalore, India</p>
         <button onclick="openPopup('View Details', 'You applied for Frontend Developer at Google. Responsibilities include developing UI components, maintaining design consistency, collaborating with UX team.')">View Details</button>
-        <button onclick="openPopup('Withdraw Job', 'Are you sure you want to withdraw your application?')">Withdraw</button>
+        <button class="withdraw-btn">Withdraw</button>
       </div>
       <div class="card">
         <img src="https://1000logos.net/wp-content/uploads/2021/04/Microsoft-logo.png" alt="Microsoft">
@@ -102,7 +252,7 @@
         <p>Company: Microsoft</p>
         <p>Location: Hyderabad, India</p>
         <button onclick="openPopup('View Details', 'You applied for Data Analyst at Microsoft. Responsibilities include analyzing data trends and creating reports.')">View Details</button>
-        <button onclick="openPopup('Withdraw Job', 'Are you sure you want to withdraw your application?')">Withdraw</button>
+        <button class="withdraw-btn">Withdraw</button>
       </div>
     </div>
   </div>
@@ -117,7 +267,7 @@
         <p>Company: IBM</p>
         <p>Location: Bangalore, India</p>
         <button onclick="openPopup('View Details', 'AI/ML Engineer at IBM. Work with AI technologies and machine learning models.')">View Details</button>
-        <button onclick="openPopup('Remove Saved Job', 'Are you sure you want to remove this job from your saved list?')">Remove</button>
+        <button class="remove-btn">Remove</button>
       </div>
       <div class="card">
         <img src="https://1000logos.net/wp-content/uploads/2017/05/Netflix-Logo.png" alt="Netflix">
@@ -125,7 +275,7 @@
         <p>Company: Netflix</p>
         <p>Location: Mumbai, India</p>
         <button onclick="openPopup('View Details', 'Cloud Engineer at Netflix. Build and maintain cloud infrastructure.')">View Details</button>
-        <button onclick="openPopup('Remove Saved Job', 'Are you sure you want to remove this job from your saved list?')">Remove</button>
+         <button class="remove-btn">Remove</button>
       </div>
     </div>
   </div>
@@ -142,7 +292,7 @@
         <button onclick="openApplyForm('Cloud Engineer at Netflix')">Apply</button>
       </div>
       <div class="card">
-        <img src="https://1000logos.net/wp-content/uploads/2017/05/Tesla-Logo.png" alt="Tesla">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.0VRVNiaT3oAG7kzm1fmwpgHaEK?pid=Api&P=0&h=180" alt="Tesla">
         <h3>Embedded Systems Engineer</h3>
         <p>Company: Tesla</p>
         <p>Location: Tokyo, Japan</p>
@@ -150,6 +300,9 @@
       </div>
     </div>
   </div>
+
+  
+  
 
   <!-- Settings -->
   <div id="settings" class="section" style="display:none;">
@@ -264,6 +417,139 @@ function generatePDF(){
   html2pdf().from(element).save('JobNest_Resume.pdf');
 }
 </script>
+
+
+
+<!-- ===== Withdraw/Remove UI + Script (paste before </body>) ===== -->
+<!-- Popup container -->
+<div id="popupMessage" class="popup-message" aria-live="polite"></div>
+
+<style>
+/* fade-out animation */
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+.fade-out { animation: fadeOut 0.45s ease forwards; }
+
+/* popup styling */
+.popup-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #4caf50;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 9999;
+  pointer-events: none;
+}
+.popup-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* optional: make job-card slightly transitionable if not present */
+.job-card {
+  transition: transform .15s ease, opacity .15s ease;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const popup = document.getElementById("popupMessage");
+
+  function showPopup(message, color = "#4caf50", ms = 2000) {
+    popup.textContent = message;
+    popup.style.background = color;
+    popup.classList.add("show");
+    // hide after ms
+    setTimeout(() => popup.classList.remove("show"), ms);
+  }
+
+  // Delegated click handler for withdraw/remove
+  document.body.addEventListener("click", (event) => {
+    const target = event.target;
+
+    // Only proceed for buttons with the expected classes
+    if (!target.classList || 
+       (!target.classList.contains("withdraw-btn") && !target.classList.contains("remove-btn"))) {
+      return; // not our buttons
+    }
+
+    // Find the closest card container. common classes: .job-card, .job-item, .card
+    let card = target.closest(".job-card") 
+            || target.closest(".job-item")
+            || target.closest(".card")
+            || null;
+
+    // Defensive: if not found try to search upward for any element that contains the button (two-level fallback)
+    if (!card) {
+      // try walking up to 4 levels to find something with class name containing 'job' or 'card'
+      let node = target.parentElement;
+      for (let i = 0; i < 4 && node; i++, node = node.parentElement) {
+        if (node.className && /job|card|item/i.test(node.className)) {
+          card = node;
+          break;
+        }
+      }
+    }
+
+    // If still not found, show helpful message and log element for debugging
+    if (!card) {
+      console.error("Withdraw/Remove: could not find job card container for button", target);
+      showPopup("⚠ Could not find the job card to remove — check markup.", "#ff9800", 2500);
+      return;
+    }
+
+    // Confirm action
+    const action = target.classList.contains("withdraw-btn") ? "withdraw" : "remove";
+    const confirmText = action === "withdraw"
+      ? "Are you sure you want to withdraw this job?"
+      : "Are you sure you want to remove this saved job?";
+
+    if (!confirm(confirmText)) return;
+
+    // Add fade-out class then remove after animation
+    card.classList.add("fade-out");
+
+    // After animation ends remove from DOM (also guard with timeout)
+    const removeCard = () => {
+      if (card && card.parentElement) card.parentElement.removeChild(card);
+      if (action === "withdraw") {
+        showPopup("✅ Job withdrawn successfully!");
+      } else {
+        showPopup("❌ Job removed successfully!", "#f44336");
+      }
+    };
+
+    // Prefer listening for animationend, fallback to timeout
+    const onAnimEnd = (ev) => {
+      if (ev.target === card) {
+        card.removeEventListener("animationend", onAnimEnd);
+        removeCard();
+      }
+    };
+
+    card.addEventListener("animationend", onAnimEnd);
+    // safety fallback
+    setTimeout(() => {
+      if (document.body.contains(card)) removeCard();
+    }, 700);
+  });
+});
+</script>
+
+
+
+
+
+
 
 </body>
 </html>

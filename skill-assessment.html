@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Assessment | JobNest</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #f5f7fa);
+    margin: 0;
+    padding: 40px;
+  }
+
+  .quiz-container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    border-radius: 18px;
+    padding: 35px 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  h1 {
+    text-align: center;
+    color: #0d47a1;
+    margin-bottom: 25px;
+  }
+
+  .category {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  select, button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  button {
+    background: linear-gradient(135deg, #1565c0, #42a5f5);
+    color: white;
+    border: none;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #0d47a1, #2196f3);
+  }
+
+  .question {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .option {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #ddd;
+  }
+
+  .option:hover {
+    background: #e3f2fd;
+  }
+
+  .correct {
+    background-color: #c8e6c9 !important;
+    border-left: 5px solid #2e7d32;
+  }
+
+  .wrong {
+    background-color: #ffcdd2 !important;
+    border-left: 5px solid #c62828;
+  }
+
+  .result {
+    text-align: center;
+    font-size: 20px;
+    margin-top: 25px;
+    color: #1a237e;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h1>💡 Skill Assessment Test</h1>
+
+  <div class="category">
+    <select id="category">
+      <option value="technical">Technical Round</option>
+      <option value="coding">Coding Round</option>
+      <option value="aptitude">Aptitude</option>
+      <option value="logical">Logical Reasoning</option>
+      <option value="hr">HR Round</option>
+    </select>
+    <button id="start">Start Quiz</button>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <div id="question" class="question"></div>
+    <div id="options" class="options"></div>
+    <button id="next" class="hidden">Next Question</button>
+  </div>
+
+  <div id="result" class="result hidden"></div>
+</div>
+
+<script>
+const questions = {
+  technical: [
+    { q: "What is the time complexity of binary search?", a: ["O(n)", "O(log n)", "O(n log n)", "O(1)"], correct: 1 },
+    { q: "Which data structure uses LIFO principle?", a: ["Queue", "Stack", "Array", "Tree"], correct: 1 },
+    { q: "Which keyword prevents inheritance in Java?", a: ["final", "private", "static", "constant"], correct: 0 },
+    { q: "Which of these is not a programming language?", a: ["Python", "Java", "C++", "HTML"], correct: 3 },
+  ],
+  coding: [
+    { q: "What is the output of print(2*3*2) in Python?", a: ["512", "64", "16", "Error"], correct: 0 },
+    { q: "In C, which operator is used for memory allocation?", a: ["malloc", "new", "alloc", "create"], correct: 0 },
+    { q: "Which sort has best average performance?", a: ["Quick Sort", "Bubble Sort", "Selection Sort", "Insertion Sort"], correct: 0 },
+    { q: "Which data structure is used in recursion?", a: ["Stack", "Queue", "Array", "Tree"], correct: 0 },
+  ],
+  aptitude: [
+    { q: "If 12 men complete work in 8 days, how many for 6 days?", a: ["16", "12", "10", "14"], correct: 0 },
+    { q: "A train 200m long crosses a pole in 10s. Speed?", a: ["20 m/s", "25 m/s", "15 m/s", "30 m/s"], correct: 0 },
+    { q: "If 20% of a number is 50, the number is:", a: ["200", "250", "300", "150"], correct: 0 },
+  ],
+  logical: [
+    { q: "All cats are animals. Some animals are not dogs. Therefore:", a: ["All cats are dogs", "Some animals are cats", "Some dogs are cats", "None"], correct: 1 },
+    { q: "Find the missing number: 2, 6, 12, 20, ?", a: ["28", "30", "32", "36"], correct: 0 },
+    { q: "If TOM = 48 and DICK = 32, then HARRY = ?", a: ["60", "64", "72", "80"], correct: 2 },
+  ],
+  hr: [
+    { q: "How do you handle stress at work?", a: ["Ignore it", "Stay organized and take breaks", "Quit", "Get angry"], correct: 1 },
+    { q: "What motivates you to do your best?", a: ["Money", "Recognition and achievement", "Peer pressure", "Deadlines"], correct: 1 },
+    { q: "Why should we hire you?", a: ["I need a job", "I fit the job requirements", "I’m unique", "I applied first"], correct: 1 },
+  ]
+};
+
+let currentQuestion = 0;
+let score = 0;
+let selectedCategory = [];
+
+const startBtn = document.getElementById("start");
+const quizDiv = document.getElementById("quiz");
+const resultDiv = document.getElementById("result");
+const questionDiv = document.getElementById("question");
+const optionsDiv = document.getElementById("options");
+const nextBtn = document.getElementById("next");
+
+startBtn.addEventListener("click", () => {
+  const category = document.getElementById("category").value;
+  selectedCategory = questions[category];
+  currentQuestion = 0;
+  score = 0;
+  quizDiv.classList.remove("hidden");
+  resultDiv.classList.add("hidden");
+  loadQuestion();
+});
+
+function loadQuestion() {
+  const qData = selectedCategory[currentQuestion];
+  questionDiv.textContent = qData.q;
+  optionsDiv.innerHTML = "";
+  qData.a.forEach((option, index) => {
+    const btn = document.createElement("div");
+    btn.classList.add("option");
+    btn.textContent = option;
+    btn.addEventListener("click", () => selectAnswer(index, btn));
+    optionsDiv.appendChild(btn);
+  });
+  nextBtn.classList.add("hidden");
+}
+
+function selectAnswer(index, btn) {
+  const qData = selectedCategory[currentQuestion];
+  const options = document.querySelectorAll(".option");
+  options.forEach(opt => opt.style.pointerEvents = "none");
+  if (index === qData.correct) {
+    btn.classList.add("correct");
+    score++;
+  } else {
+    btn.classList.add("wrong");
+    options[qData.correct].classList.add("correct");
+  }
+  nextBtn.classList.remove("hidden");
+}
+
+nextBtn.addEventListener("click", () => {
+  currentQuestion++;
+  if (currentQuestion < selectedCategory.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+});
+
+function showResult() {
+  quizDiv.classList.add("hidden");
+  resultDiv.classList.remove("hidden");
+  resultDiv.innerHTML = `
+    🎯 <b>Your Score:</b> ${score} / ${selectedCategory.length} <br><br>
+    <button onclick="restart()">Retake Test</button>
+  `;
+}
+
+function restart() {
+  quizDiv.classList.add("hidden");
+  resultDiv.classList.add("hidden");
+}
+</script>
+</body>
+</html>
